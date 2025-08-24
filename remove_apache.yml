@@ -1,0 +1,23 @@
+---
+
+- hosts: all
+  become: true
+  tasks:
+
+  - name: update repo index
+    apt:
+      update_cache: yes
+
+  - name: removing apache2 package
+    apt:
+      name: apache2
+      state: absent
+
+  - name: removing php support for apache
+    apt:
+      name: libapache2-mod-php
+      state: absent
+
+  - name: install net-tools if not exist
+    apt:
+      name: net-tools
